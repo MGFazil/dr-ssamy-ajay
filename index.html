@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Assessment | Atlas Orthocare Clinic</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --brand:#6d28d9; --brand2:#ec4899; --soft:#f5f3ff; --line:#e2e8f0; --warn:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#faf7ff; line-height:1.5; }
+  .wrap { max-width:640px; margin:0 auto; padding:24px 18px 48px; }
+  .badge { width:56px; height:56px; border-radius:50%; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; }
+  h1 { font-size:26px; margin:16px 0 4px; }
+  .sub { color:var(--brand); font-weight:600; margin:0 0 14px; }
+  .hero { background:linear-gradient(135deg,#6d28d9,#ec4899); color:#fff; border-radius:22px; padding:26px 22px; margin-bottom:6px; box-shadow:0 12px 30px rgba(109,40,217,.25); }
+  .hero .sub { color:#fde7f3; }
+  .hero h1 { color:#fff; }
+  .hero .badge { background:rgba(255,255,255,.2); }
+  .hero p { color:#fff; }
+  h2 { font-size:19px; margin:28px 0 6px; }
+  p { margin:8px 0; }
+  .note { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--muted); font-size:14px; }
+  .card { border:1px solid var(--line); border-radius:18px; padding:18px; margin-top:14px; background:#fff; box-shadow:0 8px 24px rgba(109,40,217,.08); }
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input[type=text], input[type=number], select { width:100%; padding:12px; font-size:16px; border:1px solid var(--line); border-radius:10px; font-family:inherit; }
+  .checks label { font-weight:400; display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+  .checks input { margin-top:4px; width:18px; height:18px; }
+  input[type=range] { width:100%; }
+  .scale { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .btn { display:block; width:100%; margin-top:20px; padding:15px; font-size:17px; font-weight:700; border:0; border-radius:14px; background:linear-gradient(135deg,#6d28d9,#ec4899); color:#fff; text-align:center; text-decoration:none; cursor:pointer; box-shadow:0 8px 20px rgba(236,72,153,.25); }
+  .btn.alt { background:#25d366; }
+  .alert { display:none; border:1px solid #f3c5c0; background:#fdeceb; color:var(--warn); border-radius:12px; padding:14px 16px; margin-top:16px; font-weight:600; }
+  .disc { font-size:13px; color:var(--muted); margin-top:28px; border-top:1px solid var(--line); padding-top:14px; }
+  .contact { font-size:15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge" aria-hidden="true">A</div>
+    <h1>Patient Assessment</h1>
+    <p class="sub">Atlas Orthocare Clinic · Dr Ssamy C Ajay</p>
+  </div>
+
+  <h2>Check your joint health</h2>
+  <p>Answering a few questions takes about 2 minutes and helps the doctor prepare for your visit.</p>
+
+  <div class="note">
+    This assessment does not replace a medical examination. If you have severe or sudden symptoms, call the clinic or emergency services immediately.
+  </div>
+
+  <form id="assess" class="card" autocomplete="off">
+    <label for="name">Your name</label>
+    <input type="text" id="name" placeholder="Full name">
+
+    <label for="age">Age</label>
+    <input type="number" id="age" min="1" max="120" placeholder="Years">
+
+    <label for="area">Which area is bothering you?</label>
+    <select id="area">
+      <option>Knee</option>
+      <option>Hip</option>
+      <option>Spine (neck or back)</option>
+      <option>Shoulder</option>
+      <option>Ankle or foot</option>
+      <option>Other</option>
+    </select>
+
+    <label for="duration">How long has this been going on?</label>
+    <select id="duration">
+      <option>Less than 1 week</option>
+      <option>1 to 4 weeks</option>
+      <option>1 to 6 months</option>
+      <option>More than 6 months</option>
+    </select>
+
+    <label for="pain">How bad is the pain on a normal day? <span id="painVal">5</span>/10</label>
+    <input type="range" id="pain" min="0" max="10" value="5" oninput="painVal.textContent=this.value">
+    <div class="scale"><span>No pain</span><span>Worst pain</span></div>
+
+    <label>What have you tried so far?</label>
+    <div class="checks">
+      <label><input type="checkbox" name="tried" value="Rest"> Rest or activity changes</label>
+      <label><input type="checkbox" name="tried" value="Medicines"> Pain medicines</label>
+      <label><input type="checkbox" name="tried" value="Physio"> Physiotherapy</label>
+      <label><input type="checkbox" name="tried" value="Injection"> Injection</label>
+      <label><input type="checkbox" name="tried" value="Nothing"> Nothing yet</label>
+    </div>
+
+    <label>Do any of these apply to you right now?</label>
+    <div class="checks" id="redflags">
+      <label><input type="checkbox" name="flag" value="Sudden weakness or numbness"> Sudden weakness or numbness in a limb</label>
+      <label><input type="checkbox" name="flag" value="Fever with a hot, swollen joint"> Fever with a hot, swollen joint</label>
+      <label><input type="checkbox" name="flag" value="Cannot bear weight or move the joint"> Cannot bear weight or move the joint</label>
+      <label><input type="checkbox" name="flag" value="Injury in the last few days"> Recent injury or fall</label>
+    </div>
+
+    <div class="alert" id="alert">Some of your answers suggest you should be seen promptly. Please call the clinic now or go to the nearest emergency service.</div>
+
+    <label for="notes">Anything else you want the doctor to know?</label>
+    <input type="text" id="notes" placeholder="Optional">
+
+    <button type="button" class="btn" id="build">Prepare my summary on WhatsApp</button>
+  </form>
+
+  <div class="contact card">
+    <strong>Contact the clinic</strong>
+    <p class="contact">Call or WhatsApp: <a href="tel:+918610113956">+91 86101 13956</a></p>
+  </div>
+
+  <div class="disc">
+    Your answers are not stored on this page. They are only sent to the clinic if you choose to send them on WhatsApp. This tool gives general information and cannot diagnose a condition.
+  </div>
+</div>
+
+<script>
+  document.getElementById('build').addEventListener('click', function () {
+    var flags = Array.prototype.slice.call(document.querySelectorAll('input[name=flag]:checked')).map(function (el) { return el.value; });
+    var tried = Array.prototype.slice.call(document.querySelectorAll('input[name=tried]:checked')).map(function (el) { return el.value; });
+    document.getElementById('alert').style.display = flags.length ? 'block' : 'none';
+
+    var lines = [
+      'Patient assessment',
+      'Name: ' + (document.getElementById('name').value || '-'),
+      'Age: ' + (document.getElementById('age').value || '-'),
+      'Area: ' + document.getElementById('area').value,
+      'Duration: ' + document.getElementById('duration').value,
+      'Pain (0-10): ' + document.getElementById('pain').value,
+      'Tried so far: ' + (tried.join(', ') || 'Not specified'),
+      'Warning signs: ' + (flags.join(', ') || 'None selected'),
+      'Notes: ' + (document.getElementById('notes').value || '-')
+    ];
+    var url = 'https://wa.me/918610113956?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
